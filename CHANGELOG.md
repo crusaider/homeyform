@@ -4,6 +4,13 @@ All notable changes to homeyform are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## Unreleased
+
+### Added
+
+- "Beta testing" in the README: a step-by-step protocol, read-only first, and a beta report
+  issue form.
+
 ## 0.3.1 - 2026-12-01
 
 ### Changed

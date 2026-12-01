@@ -154,6 +154,38 @@ From there: edit a file (for example `enabled: false` in a Flow), run `homeyform
 change, and `homeyform apply` with a key that may write (below) to make it. Run `homeyform export`
 again whenever the Homey was changed in the app; the diff in git is what changed.
 
+## Beta testing
+
+homeyform has run on one Homey Self-Hosted Server. Reports from a **Homey Pro (2023)** or a **Homey
+Pro mini** are what it needs most: they have the same local API, but nobody has tried them yet. The
+steps go cheapest first; stop wherever you like and report how far you got with the
+[beta report form](https://github.com/crusaider/homeyform/issues/new?template=beta-report.yml).
+Steps 1-4 only read.
+
+1. **A backup** of the Homey in the Homey app.
+2. **`homeyform check`** with a read-only key (see "A safe first run" for the address and the key).
+3. **`homeyform export`** into a new, empty directory.
+4. **`homeyform plan`** in that directory. It must say `No changes: the Homey matches the files.`
+   Any diff means a Flow or a setting has a shape on your Homey that homeyform does not reproduce:
+   that diff is the most useful thing you can report. **Read the warnings too:** a Flow homeyform
+   cannot read (a card whose device is gone, an ambiguous name) is left out with a `warning:`
+   line, and plan still ends with "No changes".
+5. **HomeyScript**, if you use it: the same check, export and plan with the full _Apps_ scope added
+   to the key.
+6. **A write, in a test folder only**, with a key that may write Flows (full _Flows_ scope):
+   - create `flows/homeyform-test/`, copy a standard Flow's file into it, give it a new `name:` and
+     set `enabled: false`;
+   - `homeyform plan flows/homeyform-test`, then `homeyform apply flows/homeyform-test`: the folder
+     and the disabled Flow appear in the app;
+   - delete the file, then `homeyform apply --prune flows/homeyform-test`: both are gone again.
+7. **A virtual device or a group** in `devices.yml` (see "devices.yml"), applied and pruned the same
+   way.
+
+Not measured outside the Self-Hosted Server, and worth a line in the report when you see them:
+pairing a virtual device, device groups, the HomeyScript version, alarms (they may be per user on
+a Pro: run `plan --prune` and read the alarm lines before you prune alarms) and a slow Homey (each
+request times out after 20 s).
+
 ## Commands
 
 ```
