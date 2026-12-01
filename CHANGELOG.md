@@ -4,6 +4,19 @@ All notable changes to homeyform are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 0.3.1 - 2026-12-01
+
+### Changed
+
+- Releases are **staged** on npmjs (`npm stage publish`, trusted publishing with provenance): a
+  version goes live only after a maintainer approves it on npmjs with 2FA, besides the approval of
+  the `npm` environment on GitHub. No change to the tool itself.
+
+### Fixed
+
+- Two tests that failed on Windows (a temp path read as a regular expression; a directory name
+  Windows cannot hold). The published package is unchanged by them.
+
 ## 0.3.0 - 2026-12-01
 
 ### Added

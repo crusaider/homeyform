@@ -3,7 +3,9 @@
 #
 # Publishing uses npm's trusted publishing (OIDC): no npm token is stored anywhere. npmjs must have
 # this repository, this workflow file and the environment `npm` as the package's trusted
-# publisher, and the repository must have an environment named `npm`.
+# publisher, and the repository must have an environment named `npm`. The workflow *stages* the
+# version (`npm stage publish`); it goes live only when a maintainer approves it on npmjs with 2FA,
+# so neither this workflow nor the GitHub account alone can release.
 name: release
 
 on:
@@ -48,6 +50,6 @@ jobs:
       - run: npm ci
       - run: npm run check
 
-      # prepack builds dist/ afresh into the tarball.
-      - name: publish
-        run: npm publish --provenance --access public
+      # prepack builds dist/ afresh into the tarball. Staged: approved on npmjs before it is live.
+      - name: stage the release on npmjs
+        run: npm stage publish . --provenance --access public
