@@ -1,0 +1,76 @@
+name: Beta report
+description: How homeyform did on your Homey, step by step (see "Beta testing" in the README).
+title: 'Beta report: <Homey model>'
+labels: [beta]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for testing. **Never paste an API key, an IP address or an unredacted export.**
+        Names of your zones, devices and Flows are fine to replace with invented ones; what matters
+        is the shape of what differs.
+  - type: dropdown
+    id: model
+    attributes:
+      label: Homey
+      options:
+        - Homey Pro (2023)
+        - Homey Pro mini
+        - Homey Pro (2019 or earlier)
+        - Homey Self-Hosted Server
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: The Homey's software version (Settings → General), homeyform's (`npm ls -g homeyform`), Node's and your OS.
+      placeholder: Homey 12.x, homeyform 0.3.1, Node 22, macOS 15
+    validations:
+      required: true
+  - type: checkboxes
+    id: steps
+    attributes:
+      label: Steps done
+      description: The protocol in the README's "Beta testing"; tick what you got through.
+      options:
+        - label: 1. Backup made
+        - label: 2. `homeyform check` with a read-only key
+        - label: 3. `homeyform export` into a new directory
+        - label: 4. `homeyform plan` on that export
+        - label: 5. HomeyScript (key with the full Apps scope)
+        - label: 6. A write in a test folder (`apply`, then `apply --prune`)
+        - label: 7. A virtual device or a group
+  - type: dropdown
+    id: plan
+    attributes:
+      label: What did `plan` say right after the export?
+      options:
+        - 'No changes: the Homey matches the files.'
+        - A diff (please paste it below)
+        - An error
+        - Did not get that far
+    validations:
+      required: true
+  - type: textarea
+    id: check
+    attributes:
+      label: Output of `homeyform check`
+      render: text
+  - type: textarea
+    id: warnings
+    attributes:
+      label: Warnings from export or plan
+      description: Every line that starts with `warning:`, even when plan ended with "No changes". A Flow homeyform cannot read is skipped with a warning, not an error.
+      render: text
+  - type: textarea
+    id: diff
+    attributes:
+      label: The diff or error (redacted)
+      render: text
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else
+      description: What surprised you, what was unclear in the README, what you would want next.
