@@ -1,0 +1,23 @@
+name: Lounge Motion Light
+enabled: true
+cards:
+  c1:
+    type: action
+    card: "on"
+    device: { zone: House/Ground Floor/Lounge, name: Lounge Lamp }
+    x: 800
+    y: 0
+  c2:
+    type: condition
+    card: homey:app:com.athom.homeyscript:run
+    args: { script: "@script(Is Dark Outside)" }
+    x: 400
+    y: 0
+    outputTrue: [c1]
+  c3:
+    type: trigger
+    card: alarm_motion_true
+    device: { zone: House/Ground Floor/Lounge, name: Motion Sensor }
+    x: 0
+    y: 0
+    outputSuccess: [c2]

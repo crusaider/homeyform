@@ -1,0 +1,37 @@
+name: Send Webhook
+enabled: true
+cards:
+  c1:
+    type: trigger
+    card: homey:manager:flow:programmatic_trigger_string_tag
+    x: 0
+    y: 140
+    outputSuccess: [c2]
+  c2:
+    type: action
+    card: homey:manager:logic:http_advanced
+    args:
+      body: "[[trigger:c1:tag]]"
+      headers: |-
+        [[var:dashboardAuthHeader]]
+        Content-Type: application/json
+      method: post
+      url: "[[var:dashboardUrl]]/events"
+    x: 400
+    y: 140
+    outputError: [c3]
+  c3:
+    type: action
+    card: homey:manager:notifications:create_notification
+    args: { text: "Send Webhook: the dashboard did not answer ([[card:c2:error]])" }
+    x: 800
+    y: 220
+  c4:
+    type: note
+    color: blue
+    value: |-
+      Started with a text tag { "task": "...", "error": "...", "step": "..." }
+      POSTs it to the dashboard as an event.
+      If the dashboard does not answer, a notification says so.
+    x: 0
+    y: 0

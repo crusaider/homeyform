@@ -1,0 +1,142 @@
+{
+  "dff607ca-3a2e-4e51-920f-79c961df9a04": {
+    "id": "dff607ca-3a2e-4e51-920f-79c961df9a04",
+    "name": "House",
+    "parent": null,
+    "sortIndex": null,
+    "active": false,
+    "activeOrigins": [],
+    "activeLastUpdated": null,
+    "icon": "home"
+  },
+  "91c2a163-52e1-4c27-81f0-f87397e3cec7": {
+    "id": "91c2a163-52e1-4c27-81f0-f87397e3cec7",
+    "name": "Ground Floor",
+    "parent": "dff607ca-3a2e-4e51-920f-79c961df9a04",
+    "sortIndex": null,
+    "active": false,
+    "activeOrigins": [],
+    "activeLastUpdated": null,
+    "icon": "default"
+  },
+  "777247c8-e3ef-4826-9fe8-63ff0a25cee4": {
+    "id": "777247c8-e3ef-4826-9fe8-63ff0a25cee4",
+    "name": "Lounge",
+    "parent": "91c2a163-52e1-4c27-81f0-f87397e3cec7",
+    "sortIndex": null,
+    "active": false,
+    "activeOrigins": [],
+    "activeLastUpdated": null,
+    "icon": "livingRoom"
+  },
+  "99d5cd11-13c8-43c3-bff6-7030301f0d34": {
+    "id": "99d5cd11-13c8-43c3-bff6-7030301f0d34",
+    "name": "Kitchen",
+    "parent": "91c2a163-52e1-4c27-81f0-f87397e3cec7",
+    "sortIndex": null,
+    "active": false,
+    "activeOrigins": [],
+    "activeLastUpdated": null,
+    "icon": "kitchen"
+  },
+  "a48c52a2-4082-4dd3-8323-1e696dc3c653": {
+    "id": "a48c52a2-4082-4dd3-8323-1e696dc3c653",
+    "name": "Den",
+    "parent": "91c2a163-52e1-4c27-81f0-f87397e3cec7",
+    "sortIndex": null,
+    "active": false,
+    "activeOrigins": [],
+    "activeLastUpdated": null,
+    "icon": "default"
+  },
+  "6db0ab47-612e-4870-8430-7117ca4f7416": {
+    "id": "6db0ab47-612e-4870-8430-7117ca4f7416",
+    "name": "Déco Room",
+    "parent": "91c2a163-52e1-4c27-81f0-f87397e3cec7",
+    "sortIndex": null,
+    "active": false,
+    "activeOrigins": [],
+    "activeLastUpdated": null,
+    "icon": "default"
+  },
+  "51381995-9454-4dbe-9b71-47b8d4df05e1": {
+    "id": "51381995-9454-4dbe-9b71-47b8d4df05e1",
+    "name": "Upper Floor",
+    "parent": "dff607ca-3a2e-4e51-920f-79c961df9a04",
+    "sortIndex": null,
+    "active": false,
+    "activeOrigins": [],
+    "activeLastUpdated": null,
+    "icon": "default"
+  },
+  "11cf87c7-5d0a-4b32-8eb5-f739106e738b": {
+    "id": "11cf87c7-5d0a-4b32-8eb5-f739106e738b",
+    "name": "Guest Suite",
+    "parent": "51381995-9454-4dbe-9b71-47b8d4df05e1",
+    "sortIndex": null,
+    "active": false,
+    "activeOrigins": [],
+    "activeLastUpdated": null,
+    "icon": "bedroomSingle"
+  },
+  "b2f33ebc-e699-467b-9068-78e5ed162821": {
+    "id": "b2f33ebc-e699-467b-9068-78e5ed162821",
+    "name": "Nursery",
+    "parent": "51381995-9454-4dbe-9b71-47b8d4df05e1",
+    "sortIndex": null,
+    "active": false,
+    "activeOrigins": [],
+    "activeLastUpdated": null,
+    "icon": "bedroomSingle"
+  },
+  "12ea3702-0c75-46f6-bd80-94d355630cb7": {
+    "id": "12ea3702-0c75-46f6-bd80-94d355630cb7",
+    "name": "Bathroom",
+    "parent": "51381995-9454-4dbe-9b71-47b8d4df05e1",
+    "sortIndex": null,
+    "active": false,
+    "activeOrigins": [],
+    "activeLastUpdated": null,
+    "icon": "bathroom"
+  },
+  "e142a3cb-ffa1-4506-a91a-79c569df66e9": {
+    "id": "e142a3cb-ffa1-4506-a91a-79c569df66e9",
+    "name": "Attic",
+    "parent": "51381995-9454-4dbe-9b71-47b8d4df05e1",
+    "sortIndex": null,
+    "active": false,
+    "activeOrigins": [],
+    "activeLastUpdated": null,
+    "icon": "default"
+  },
+  "61be8bb9-3bbb-460d-bd8b-3e603db7eb1f": {
+    "id": "61be8bb9-3bbb-460d-bd8b-3e603db7eb1f",
+    "name": "Storage Nook",
+    "parent": "e142a3cb-ffa1-4506-a91a-79c569df66e9",
+    "sortIndex": null,
+    "active": false,
+    "activeOrigins": [],
+    "activeLastUpdated": null,
+    "icon": "default"
+  },
+  "15ba8aba-769f-4444-b39a-c0aab8cba8cd": {
+    "id": "15ba8aba-769f-4444-b39a-c0aab8cba8cd",
+    "name": "Garden",
+    "parent": "dff607ca-3a2e-4e51-920f-79c961df9a04",
+    "sortIndex": null,
+    "active": false,
+    "activeOrigins": [],
+    "activeLastUpdated": null,
+    "icon": "garden"
+  },
+  "29b25045-ffdf-4586-a02a-c1f768dcab29": {
+    "id": "29b25045-ffdf-4586-a02a-c1f768dcab29",
+    "name": "Cellar",
+    "parent": "dff607ca-3a2e-4e51-920f-79c961df9a04",
+    "sortIndex": null,
+    "active": false,
+    "activeOrigins": [],
+    "activeLastUpdated": null,
+    "icon": "default"
+  }
+}

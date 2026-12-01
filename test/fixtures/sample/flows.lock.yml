@@ -1,0 +1,34 @@
+# The seed of flows.lock.yml for the sample: Send Webhook's keys are chosen by hand (not in
+# (type, y, x) order, and c5 retired); Night Mode has no entry yet.
+flows/Mark Done.advancedflow.yml:
+  next: 4
+  cards:
+    c1: 3e6a3efe-3be4-4a78-aab2-08190aa1cb16
+    c2: fb3c2401-9ed4-44ee-bb50-351ec0ba2a74
+    c3: 8f177206-19ea-4861-8d5b-feddecbe5c4f
+flows/Morning Routine.advancedflow.yml:
+  next: 17
+  cards:
+    c1: 54e507f4-c8e5-4a79-97ce-63ed9fa23f27
+    c2: 2daabcd5-3694-49f4-b0e4-5d8c2d2b29f6
+    c3: 40457991-269c-4106-a2fb-eaef6bdb77f9
+    c4: 950ab968-634c-4536-bf5e-7da168679469
+    c5: f09b5fce-d43c-4fa9-8d42-890010302348
+    c6: 193d1307-bc10-4273-8ffd-5f4b97e9a9ec
+    c7: e5b6ca76-914a-4699-af21-34fc8cc86a42
+    c8: ceff1d21-f474-4fb8-a1b7-fec24612daf8
+    c9: 9c34c71f-933d-4269-8eea-d562d080be79
+    c10: 5659d0a8-b9bf-4c1d-b46b-7e2f1dd8afec
+    c11: 7c68d84b-6313-4fd4-9958-c08f931ded0a
+    c12: 1ca7bed5-c3fd-458a-9692-8389180e1149
+    c13: 724a431d-5757-495e-a530-cb24248b5b5f
+    c14: a7f017bf-0dd9-471c-b027-43548dcc60ca
+    c15: 8d0ce996-b8aa-4d49-bc9d-be8e005889b1
+    c16: ef237594-34a3-4e5c-82fe-8b4649e6d07c
+flows/Send Webhook.advancedflow.yml:
+  next: 6
+  cards:
+    c1: f1f99d9a-6cf6-41e0-af28-df61c953519a
+    c2: 23d53b2e-981a-411c-88fa-f87dc041773b
+    c3: 97532c32-f5b7-4c19-bd19-2715639817a0
+    c4: 4cc10872-7b3d-4bda-851f-7936635ff7b6

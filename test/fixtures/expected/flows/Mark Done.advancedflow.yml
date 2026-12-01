@@ -1,0 +1,26 @@
+name: Mark Done
+enabled: true
+cards:
+  c1:
+    type: action
+    card: homey:manager:logic:http_advanced
+    args:
+      headers: "[[var:dashboardAuthHeader]]"
+      method: delete
+      url: "[[var:dashboardUrl]]/tasks/[[trigger:c3:tag]]"
+    x: 400
+    y: 140
+  c2:
+    type: note
+    color: blue
+    value: |-
+      Started with a task name as a text tag (e.g. morning).
+      DELETE /tasks/<name> marks it done on the dashboard; 204 even when it was not open.
+    x: 0
+    y: 0
+  c3:
+    type: trigger
+    card: homey:manager:flow:programmatic_trigger_string_tag
+    x: 0
+    y: 140
+    outputSuccess: [c1]

@@ -1,0 +1,34 @@
+# Zones, as a tree: name, icon (the my.homey.app icon name), children.
+# Written by `homeyform export` (homeyform's README, "zones.yml").
+- name: House
+  icon: home
+  zones:
+    - name: Cellar
+      icon: default
+    - name: Garden
+      icon: garden
+    - name: Ground Floor
+      icon: default
+      zones:
+        - name: Den
+          icon: default
+        - name: Déco Room
+          icon: default
+        - name: Kitchen
+          icon: kitchen
+        - name: Lounge
+          icon: livingRoom
+    - name: Upper Floor
+      icon: default
+      zones:
+        - name: Attic
+          icon: default
+          zones:
+            - name: Storage Nook
+              icon: default
+        - name: Bathroom
+          icon: bathroom
+        - name: Guest Suite
+          icon: bedroomSingle
+        - name: Nursery
+          icon: bedroomSingle

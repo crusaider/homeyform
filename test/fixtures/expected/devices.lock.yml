@@ -1,0 +1,149 @@
+# Every device on the Homey: zone path + name -> id, class, driver. Written by `homeyform export`;
+# the files refer to devices by zone and name, this is the map to their ids.
+- zone: House
+  name: Guest Mode
+  id: 850970c7-8b10-4df0-8b16-b46b03d550b2
+  class: socket
+  driver: homey:virtualdrivervirtualsocket:driver
+- zone: House
+  name: Mesh Bridge
+  id: 65136028-8a03-4b9a-a28e-07dc3b9cbef3
+  class: other
+  driver: homey:virtualdriverbridge:driver
+- zone: House
+  name: Power Meter
+  id: 324b896e-ebfe-459e-955d-c380fa368863
+  class: other
+  driver: homey:app:com.example.power:meter
+- zone: House/Cellar
+  name: Dehumidifier
+  id: a2f389c2-89e0-43ad-a580-f71302a63406
+  class: socket
+  driver: homey:app:com.example.plugs:plug
+- zone: House/Cellar
+  name: Freezer Plug
+  id: d9d2dd22-e785-4023-86a2-9857dd95010b
+  class: socket
+  driver: homey:app:com.example.plugs:plug
+  virtualClass: other
+- zone: House/Garden
+  name: "Porch Light "
+  id: 74e4504a-f059-45d1-a7f3-219cd8cc3557
+  class: light
+  driver: homey:app:com.example.lights:bulb
+- zone: House/Garden
+  name: Rain Sensor
+  id: f80d3111-c1cd-45a6-ad22-11008dec4d3f
+  class: sensor
+  driver: homey:app:com.example.sensors:rain
+- zone: House/Garden
+  name: Sprinkler Valve
+  id: b0e98d49-9437-4531-848e-a8c6c20c9d46
+  class: socket
+  driver: homey:app:com.example.garden:valve
+- zone: House/Ground Floor/Den
+  name: Reading Lamp
+  id: 4338b5b1-c5a2-4cdd-bf41-d1db0127eee8
+  class: light
+  driver: homey:app:com.example.lights:bulb
+- zone: House/Ground Floor/Déco Room
+  name: Piano Lamp (Déco Room)
+  id: d22d8e48-7750-4ce2-bfeb-80e90e5e9a4d
+  class: socket
+  driver: homey:app:com.example.plugs:plug
+  virtualClass: light
+- zone: House/Ground Floor/Kitchen
+  name: Kettle
+  id: dd93ed53-ce22-4512-b53e-38cbb8c21b99
+  class: socket
+  driver: homey:app:com.example.plugs:plug
+  virtualClass: other
+- zone: House/Ground Floor/Kitchen
+  name: Kitchen Spots
+  id: fcffa5f9-2560-4afe-86f0-11368d95fffe
+  class: light
+  driver: homey:app:com.example.lights:bulb
+- zone: House/Ground Floor/Kitchen
+  name: Motion Sensor
+  id: 003bab35-62d8-49bc-9f0c-ae08f3040d63
+  class: sensor
+  driver: homey:app:com.example.sensors:motion
+- zone: House/Ground Floor/Lounge
+  name: Desk Fan
+  id: 41fb7ae2-c9ae-4081-946f-f92438f26175
+  class: socket
+  driver: homey:app:com.example.plugs:plug
+- zone: House/Ground Floor/Lounge
+  name: Floor Lamp
+  id: 4406cdc5-db95-44b4-be52-dbc6b8b7d5f6
+  class: socket
+  driver: homey:app:com.example.plugs:plug
+  virtualClass: light
+- zone: House/Ground Floor/Lounge
+  name: Lounge Lamp
+  id: 9e718919-4387-47c4-83b4-46e74523c5ae
+  class: light
+  driver: homey:app:com.example.lights:bulb
+- zone: House/Ground Floor/Lounge
+  name: Motion Sensor
+  id: b432a05f-cb6f-414e-adf7-1db2b28ec069
+  class: sensor
+  driver: homey:app:com.example.sensors:motion
+- zone: House/Ground Floor/Lounge
+  name: Movie Night
+  id: d6429700-31c6-4336-9326-8a9c639a57a6
+  class: socket
+  driver: homey:virtualdrivervirtualsocket:driver
+- zone: House/Ground Floor/Lounge
+  name: Sofa Lamp
+  id: 391a02dd-9c8e-4ef7-a4bd-96bbcefabd9f
+  class: socket
+  driver: homey:app:com.example.plugs:plug
+  virtualClass: light
+- zone: House/Ground Floor/Lounge
+  name: Soundbar
+  id: 81e4b4c3-93e0-4b8f-9ce5-41a1787c7d04
+  class: speaker
+  driver: homey:app:com.example.audio:bar
+- zone: House/Ground Floor/Lounge
+  name: TV Socket
+  id: c14c2293-0923-4c2b-9143-9e3768cca171
+  class: socket
+  driver: homey:app:com.example.plugs:plug
+- zone: House/Upper Floor/Attic/Storage Nook
+  name: Nook Light
+  id: 1887c372-4dd0-4370-b5f0-e89f768b6684
+  class: light
+  driver: homey:app:com.example.lights:bulb
+- zone: House/Upper Floor/Bathroom
+  name: Humidity Sensor
+  id: 90f01642-7e6c-4369-9eaa-d85cfd04a071
+  class: sensor
+  driver: homey:app:com.example.sensors:climate
+- zone: House/Upper Floor/Bathroom
+  name: Towel Rail
+  id: d5744a80-adda-4984-8de3-9010af14cf0c
+  class: socket
+  driver: homey:app:com.example.plugs:plug
+  virtualClass: heater
+- zone: House/Upper Floor/Guest Suite
+  name: Bedside Lamp
+  id: 1a46ca59-5e69-4bd7-989f-3f7556f96699
+  class: light
+  driver: homey:app:com.example.lights:bulb
+- zone: House/Upper Floor/Guest Suite
+  name: Panel Heater
+  id: 32acc124-504c-4a9a-951e-96868ce520b1
+  class: socket
+  driver: homey:app:com.example.plugs:plug
+  virtualClass: heater
+- zone: House/Upper Floor/Nursery
+  name: Nap Time
+  id: e05e1b01-db33-4a6f-ae36-7883b564a2d4
+  class: button
+  driver: homey:virtualdrivervirtualbutton:driver
+- zone: House/Upper Floor/Nursery
+  name: Night Light
+  id: d41812a5-20c0-4b8f-a062-c2d3d2afb1a3
+  class: light
+  driver: homey:app:com.example.lights:bulb

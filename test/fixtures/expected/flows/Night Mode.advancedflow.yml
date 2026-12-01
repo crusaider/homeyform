@@ -1,0 +1,27 @@
+name: Night Mode
+enabled: false
+cards:
+  c1:
+    type: action
+    card: "off"
+    device: { zone: House/Ground Floor/Lounge, name: Lounge Lamp }
+    x: 400
+    y: 0
+  c2:
+    type: action
+    card: "off"
+    device: { zone: House, name: Guest Mode }
+    x: 400
+    y: 140
+  c3:
+    type: start
+    x: 0
+    y: 0
+    outputSuccess: [c1, c2]
+  c4:
+    type: trigger
+    card: button
+    device: { zone: House/Upper Floor/Nursery, name: Nap Time }
+    x: 0
+    y: 160
+    outputSuccess: [c1]

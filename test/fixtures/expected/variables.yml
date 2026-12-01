@@ -1,0 +1,14 @@
+# Logic variables: name, type, initial value (or !secret NAME). The value is runtime state:
+# export keeps an existing `initial` unless run with --values (homeyform's README, "variables.yml").
+- name: dashboardAuthHeader
+  type: string
+  initial: !secret DASHBOARD_AUTH_HEADER
+- name: dashboardUrl
+  type: string
+  initial: https://dashboard.example/api
+- name: morningBrightness
+  type: number
+  initial: 0.8
+- name: vacationMode
+  type: boolean
+  initial: false

@@ -1,0 +1,26 @@
+{
+  "2dda2d32-af27-47e3-a14c-9e720bf262c6": {
+    "id": "2dda2d32-af27-47e3-a14c-9e720bf262c6",
+    "name": "dashboardUrl",
+    "type": "string",
+    "value": "https://dashboard.example/api"
+  },
+  "56c8ce2b-aea6-42b3-9deb-2d7ba3d9508c": {
+    "id": "56c8ce2b-aea6-42b3-9deb-2d7ba3d9508c",
+    "name": "dashboardAuthHeader",
+    "type": "string",
+    "value": "redacted in the fixture"
+  },
+  "66859f33-5e18-4619-984f-7135ae8a14a9": {
+    "id": "66859f33-5e18-4619-984f-7135ae8a14a9",
+    "name": "vacationMode",
+    "type": "boolean",
+    "value": false
+  },
+  "f104ed80-66e6-417b-97ea-d1eceaf87ef1": {
+    "id": "f104ed80-66e6-417b-97ea-d1eceaf87ef1",
+    "name": "morningBrightness",
+    "type": "number",
+    "value": 0.8
+  }
+}

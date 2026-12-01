@@ -1,0 +1,3 @@
+# Check out LF everywhere, Windows included: test fixtures are compared byte for byte and
+# Prettier checks for LF line endings.
+* text=auto eol=lf

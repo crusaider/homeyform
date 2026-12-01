@@ -1,0 +1,254 @@
+{
+  "324b896e-ebfe-459e-955d-c380fa368863": {
+    "id": "324b896e-ebfe-459e-955d-c380fa368863",
+    "name": "Power Meter",
+    "zone": "dff607ca-3a2e-4e51-920f-79c961df9a04",
+    "class": "other",
+    "virtualClass": null,
+    "driverId": "homey:app:com.example.power:meter",
+    "driverUri": "homey:app:com.example.power"
+  },
+  "65136028-8a03-4b9a-a28e-07dc3b9cbef3": {
+    "id": "65136028-8a03-4b9a-a28e-07dc3b9cbef3",
+    "name": "Mesh Bridge",
+    "zone": "dff607ca-3a2e-4e51-920f-79c961df9a04",
+    "class": "other",
+    "virtualClass": null,
+    "driverId": "homey:virtualdriverbridge:driver",
+    "driverUri": "homey:manager:vdevice"
+  },
+  "850970c7-8b10-4df0-8b16-b46b03d550b2": {
+    "id": "850970c7-8b10-4df0-8b16-b46b03d550b2",
+    "name": "Guest Mode",
+    "zone": "dff607ca-3a2e-4e51-920f-79c961df9a04",
+    "class": "socket",
+    "virtualClass": null,
+    "driverId": "homey:virtualdrivervirtualsocket:driver",
+    "driverUri": "homey:manager:vdevice"
+  },
+  "9e718919-4387-47c4-83b4-46e74523c5ae": {
+    "id": "9e718919-4387-47c4-83b4-46e74523c5ae",
+    "name": "Lounge Lamp",
+    "zone": "777247c8-e3ef-4826-9fe8-63ff0a25cee4",
+    "class": "light",
+    "virtualClass": null,
+    "driverId": "homey:app:com.example.lights:bulb",
+    "driverUri": "homey:app:com.example.lights"
+  },
+  "4406cdc5-db95-44b4-be52-dbc6b8b7d5f6": {
+    "id": "4406cdc5-db95-44b4-be52-dbc6b8b7d5f6",
+    "name": "Floor Lamp",
+    "zone": "777247c8-e3ef-4826-9fe8-63ff0a25cee4",
+    "class": "socket",
+    "virtualClass": "light",
+    "driverId": "homey:app:com.example.plugs:plug",
+    "driverUri": "homey:app:com.example.plugs"
+  },
+  "391a02dd-9c8e-4ef7-a4bd-96bbcefabd9f": {
+    "id": "391a02dd-9c8e-4ef7-a4bd-96bbcefabd9f",
+    "name": "Sofa Lamp",
+    "zone": "777247c8-e3ef-4826-9fe8-63ff0a25cee4",
+    "class": "socket",
+    "virtualClass": "light",
+    "driverId": "homey:app:com.example.plugs:plug",
+    "driverUri": "homey:app:com.example.plugs"
+  },
+  "c14c2293-0923-4c2b-9143-9e3768cca171": {
+    "id": "c14c2293-0923-4c2b-9143-9e3768cca171",
+    "name": "TV Socket",
+    "zone": "777247c8-e3ef-4826-9fe8-63ff0a25cee4",
+    "class": "socket",
+    "virtualClass": null,
+    "driverId": "homey:app:com.example.plugs:plug",
+    "driverUri": "homey:app:com.example.plugs"
+  },
+  "41fb7ae2-c9ae-4081-946f-f92438f26175": {
+    "id": "41fb7ae2-c9ae-4081-946f-f92438f26175",
+    "name": "Desk Fan",
+    "zone": "777247c8-e3ef-4826-9fe8-63ff0a25cee4",
+    "class": "socket",
+    "virtualClass": null,
+    "driverId": "homey:app:com.example.plugs:plug",
+    "driverUri": "homey:app:com.example.plugs"
+  },
+  "d6429700-31c6-4336-9326-8a9c639a57a6": {
+    "id": "d6429700-31c6-4336-9326-8a9c639a57a6",
+    "name": "Movie Night",
+    "zone": "777247c8-e3ef-4826-9fe8-63ff0a25cee4",
+    "class": "socket",
+    "virtualClass": null,
+    "driverId": "homey:virtualdrivervirtualsocket:driver",
+    "driverUri": "homey:manager:vdevice"
+  },
+  "b432a05f-cb6f-414e-adf7-1db2b28ec069": {
+    "id": "b432a05f-cb6f-414e-adf7-1db2b28ec069",
+    "name": "Motion Sensor",
+    "zone": "777247c8-e3ef-4826-9fe8-63ff0a25cee4",
+    "class": "sensor",
+    "virtualClass": null,
+    "driverId": "homey:app:com.example.sensors:motion",
+    "driverUri": "homey:app:com.example.sensors"
+  },
+  "81e4b4c3-93e0-4b8f-9ce5-41a1787c7d04": {
+    "id": "81e4b4c3-93e0-4b8f-9ce5-41a1787c7d04",
+    "name": "Soundbar",
+    "zone": "777247c8-e3ef-4826-9fe8-63ff0a25cee4",
+    "class": "speaker",
+    "virtualClass": null,
+    "driverId": "homey:app:com.example.audio:bar",
+    "driverUri": "homey:app:com.example.audio"
+  },
+  "fcffa5f9-2560-4afe-86f0-11368d95fffe": {
+    "id": "fcffa5f9-2560-4afe-86f0-11368d95fffe",
+    "name": "Kitchen Spots",
+    "zone": "99d5cd11-13c8-43c3-bff6-7030301f0d34",
+    "class": "light",
+    "virtualClass": null,
+    "driverId": "homey:app:com.example.lights:bulb",
+    "driverUri": "homey:app:com.example.lights"
+  },
+  "dd93ed53-ce22-4512-b53e-38cbb8c21b99": {
+    "id": "dd93ed53-ce22-4512-b53e-38cbb8c21b99",
+    "name": "Kettle",
+    "zone": "99d5cd11-13c8-43c3-bff6-7030301f0d34",
+    "class": "socket",
+    "virtualClass": "other",
+    "driverId": "homey:app:com.example.plugs:plug",
+    "driverUri": "homey:app:com.example.plugs"
+  },
+  "003bab35-62d8-49bc-9f0c-ae08f3040d63": {
+    "id": "003bab35-62d8-49bc-9f0c-ae08f3040d63",
+    "name": "Motion Sensor",
+    "zone": "99d5cd11-13c8-43c3-bff6-7030301f0d34",
+    "class": "sensor",
+    "virtualClass": null,
+    "driverId": "homey:app:com.example.sensors:motion",
+    "driverUri": "homey:app:com.example.sensors"
+  },
+  "4338b5b1-c5a2-4cdd-bf41-d1db0127eee8": {
+    "id": "4338b5b1-c5a2-4cdd-bf41-d1db0127eee8",
+    "name": "Reading Lamp",
+    "zone": "a48c52a2-4082-4dd3-8323-1e696dc3c653",
+    "class": "light",
+    "virtualClass": null,
+    "driverId": "homey:app:com.example.lights:bulb",
+    "driverUri": "homey:app:com.example.lights"
+  },
+  "d22d8e48-7750-4ce2-bfeb-80e90e5e9a4d": {
+    "id": "d22d8e48-7750-4ce2-bfeb-80e90e5e9a4d",
+    "name": "Piano Lamp (Déco Room)",
+    "zone": "6db0ab47-612e-4870-8430-7117ca4f7416",
+    "class": "socket",
+    "virtualClass": "light",
+    "driverId": "homey:app:com.example.plugs:plug",
+    "driverUri": "homey:app:com.example.plugs"
+  },
+  "1a46ca59-5e69-4bd7-989f-3f7556f96699": {
+    "id": "1a46ca59-5e69-4bd7-989f-3f7556f96699",
+    "name": "Bedside Lamp",
+    "zone": "11cf87c7-5d0a-4b32-8eb5-f739106e738b",
+    "class": "light",
+    "virtualClass": null,
+    "driverId": "homey:app:com.example.lights:bulb",
+    "driverUri": "homey:app:com.example.lights"
+  },
+  "32acc124-504c-4a9a-951e-96868ce520b1": {
+    "id": "32acc124-504c-4a9a-951e-96868ce520b1",
+    "name": "Panel Heater",
+    "zone": "11cf87c7-5d0a-4b32-8eb5-f739106e738b",
+    "class": "socket",
+    "virtualClass": "heater",
+    "driverId": "homey:app:com.example.plugs:plug",
+    "driverUri": "homey:app:com.example.plugs"
+  },
+  "d41812a5-20c0-4b8f-a062-c2d3d2afb1a3": {
+    "id": "d41812a5-20c0-4b8f-a062-c2d3d2afb1a3",
+    "name": "Night Light",
+    "zone": "b2f33ebc-e699-467b-9068-78e5ed162821",
+    "class": "light",
+    "virtualClass": null,
+    "driverId": "homey:app:com.example.lights:bulb",
+    "driverUri": "homey:app:com.example.lights"
+  },
+  "e05e1b01-db33-4a6f-ae36-7883b564a2d4": {
+    "id": "e05e1b01-db33-4a6f-ae36-7883b564a2d4",
+    "name": "Nap Time",
+    "zone": "b2f33ebc-e699-467b-9068-78e5ed162821",
+    "class": "button",
+    "virtualClass": null,
+    "driverId": "homey:virtualdrivervirtualbutton:driver",
+    "driverUri": "homey:manager:vdevice"
+  },
+  "d5744a80-adda-4984-8de3-9010af14cf0c": {
+    "id": "d5744a80-adda-4984-8de3-9010af14cf0c",
+    "name": "Towel Rail",
+    "zone": "12ea3702-0c75-46f6-bd80-94d355630cb7",
+    "class": "socket",
+    "virtualClass": "heater",
+    "driverId": "homey:app:com.example.plugs:plug",
+    "driverUri": "homey:app:com.example.plugs"
+  },
+  "90f01642-7e6c-4369-9eaa-d85cfd04a071": {
+    "id": "90f01642-7e6c-4369-9eaa-d85cfd04a071",
+    "name": "Humidity Sensor",
+    "zone": "12ea3702-0c75-46f6-bd80-94d355630cb7",
+    "class": "sensor",
+    "virtualClass": null,
+    "driverId": "homey:app:com.example.sensors:climate",
+    "driverUri": "homey:app:com.example.sensors"
+  },
+  "1887c372-4dd0-4370-b5f0-e89f768b6684": {
+    "id": "1887c372-4dd0-4370-b5f0-e89f768b6684",
+    "name": "Nook Light",
+    "zone": "61be8bb9-3bbb-460d-bd8b-3e603db7eb1f",
+    "class": "light",
+    "virtualClass": null,
+    "driverId": "homey:app:com.example.lights:bulb",
+    "driverUri": "homey:app:com.example.lights"
+  },
+  "74e4504a-f059-45d1-a7f3-219cd8cc3557": {
+    "id": "74e4504a-f059-45d1-a7f3-219cd8cc3557",
+    "name": "Porch Light ",
+    "zone": "15ba8aba-769f-4444-b39a-c0aab8cba8cd",
+    "class": "light",
+    "virtualClass": null,
+    "driverId": "homey:app:com.example.lights:bulb",
+    "driverUri": "homey:app:com.example.lights"
+  },
+  "b0e98d49-9437-4531-848e-a8c6c20c9d46": {
+    "id": "b0e98d49-9437-4531-848e-a8c6c20c9d46",
+    "name": "Sprinkler Valve",
+    "zone": "15ba8aba-769f-4444-b39a-c0aab8cba8cd",
+    "class": "socket",
+    "virtualClass": null,
+    "driverId": "homey:app:com.example.garden:valve",
+    "driverUri": "homey:app:com.example.garden"
+  },
+  "f80d3111-c1cd-45a6-ad22-11008dec4d3f": {
+    "id": "f80d3111-c1cd-45a6-ad22-11008dec4d3f",
+    "name": "Rain Sensor",
+    "zone": "15ba8aba-769f-4444-b39a-c0aab8cba8cd",
+    "class": "sensor",
+    "virtualClass": null,
+    "driverId": "homey:app:com.example.sensors:rain",
+    "driverUri": "homey:app:com.example.sensors"
+  },
+  "d9d2dd22-e785-4023-86a2-9857dd95010b": {
+    "id": "d9d2dd22-e785-4023-86a2-9857dd95010b",
+    "name": "Freezer Plug",
+    "zone": "29b25045-ffdf-4586-a02a-c1f768dcab29",
+    "class": "socket",
+    "virtualClass": "other",
+    "driverId": "homey:app:com.example.plugs:plug",
+    "driverUri": "homey:app:com.example.plugs"
+  },
+  "a2f389c2-89e0-43ad-a580-f71302a63406": {
+    "id": "a2f389c2-89e0-43ad-a580-f71302a63406",
+    "name": "Dehumidifier",
+    "zone": "29b25045-ffdf-4586-a02a-c1f768dcab29",
+    "class": "socket",
+    "virtualClass": null,
+    "driverId": "homey:app:com.example.plugs:plug",
+    "driverUri": "homey:app:com.example.plugs"
+  }
+}

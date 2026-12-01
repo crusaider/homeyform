@@ -1,0 +1,68 @@
+{
+  "name": "homeyform",
+  "version": "0.3.0",
+  "description": "Keep a Homey's logic as files: Flows, Advanced Flows, Logic variables, zones, virtual devices, device groups, alarms and HomeyScript scripts. Export, plan, apply.",
+  "keywords": [
+    "homey",
+    "homey-pro",
+    "homeyscript",
+    "flows",
+    "advanced-flows",
+    "home-automation",
+    "smart-home",
+    "infrastructure-as-code",
+    "gitops",
+    "cli"
+  ],
+  "license": "MIT",
+  "author": "Jonas Andreasson (https://github.com/crusaider)",
+  "homepage": "https://github.com/crusaider/homeyform#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/crusaider/homeyform.git"
+  },
+  "bugs": {
+    "url": "https://github.com/crusaider/homeyform/issues"
+  },
+  "type": "module",
+  "bin": {
+    "homeyform": "dist/src/shell/main.js"
+  },
+  "files": [
+    "dist/src",
+    "!dist/src/**/*.map",
+    "templates",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md",
+    "CONTRIBUTING.md",
+    "SECURITY.md"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\" && tsc -p tsconfig.json && node -e \"require('node:fs').chmodSync('dist/src/shell/main.js',0o755)\"",
+    "prepack": "npm run build",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "npm run build && node --test \"dist/test/**/*.test.js\"",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check": "npm run typecheck && npm run lint && npm run format:check && npm test"
+  },
+  "dependencies": {
+    "yaml": "2.9.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "9.39.5",
+    "@types/node": "22.20.7",
+    "eslint": "9.39.5",
+    "prettier": "3.10.1",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.74.0"
+  }
+}

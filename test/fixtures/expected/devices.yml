@@ -1,0 +1,16 @@
+# Virtual devices and device groups only -- they are configuration. A group is
+# `group: { class, members }`, its members by name in the group's zone. Paired hardware is not
+# managed here; export lists it in devices.lock.yml.
+# Written by `homeyform export` (homeyform's README, "devices.yml").
+- name: Guest Mode
+  zone: House
+  driver: homey:virtualdrivervirtualsocket:driver
+  class: socket
+- name: Movie Night
+  zone: House/Ground Floor/Lounge
+  driver: homey:virtualdrivervirtualsocket:driver
+  class: socket
+- name: Nap Time
+  zone: House/Upper Floor/Nursery
+  driver: homey:virtualdrivervirtualbutton:driver
+  class: button

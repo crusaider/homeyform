@@ -1,0 +1,117 @@
+name: Morning Routine
+enabled: true
+cards:
+  c1:
+    type: action
+    card: dim
+    device: { zone: House/Ground Floor/Lounge, name: Lounge Lamp }
+    args: { dim: 0.3 }
+    x: 800
+    y: 0
+    outputSuccess: [c13]
+    outputError: [c6, c8]
+  c2:
+    type: action
+    card: dim
+    device: { zone: House/Ground Floor/Lounge, name: Lounge Lamp }
+    args: { dim: "[[var:morningBrightness]]" }
+    x: 1600
+    y: 0
+    outputSuccess: [c11]
+  c3:
+    type: action
+    card: homey:manager:flow:programmatic_trigger_string_tag
+    args: { flow: Mark Done, string: morning }
+    x: 2400
+    y: 100
+  c4:
+    type: action
+    card: "on"
+    device: { zone: House/Ground Floor/Kitchen, name: Kitchen Spots }
+    x: 800
+    y: 140
+    outputSuccess: [c10]
+    outputError: [c7, c8]
+  c5:
+    type: action
+    card: "on"
+    device: { zone: House/Ground Floor/Kitchen, name: Kettle }
+    x: 1020
+    y: 240
+    outputSuccess: [c10]
+    outputError: [c9, c8]
+  c6:
+    type: action
+    card: homey:manager:flow:programmatic_trigger_string_tag
+    args:
+      flow: Send Webhook
+      string: '{ "task": "morning", "error": "[[card:c1:error]]", "step": "lounge lamp" }'
+    x: 1200
+    y: 400
+  c7:
+    type: action
+    card: homey:manager:flow:programmatic_trigger_string_tag
+    args:
+      flow: Send Webhook
+      string: '{ "task": "morning", "error": "[[card:c4:error]]", "step": "kitchen spots" }'
+    x: 1200
+    y: 480
+  c8:
+    type: action
+    card: homey:manager:notifications:create_notification
+    args: { text: "Morning Routine: a step failed (sent to the dashboard)" }
+    x: 1600
+    y: 480
+  c9:
+    type: action
+    card: homey:manager:flow:programmatic_trigger_string_tag
+    args:
+      flow: Send Webhook
+      string: '{ "task": "morning", "error": "[[card:c5:error]]", "step": "kettle" }'
+    x: 1200
+    y: 560
+  c10:
+    type: all
+    input: [c4::outputSuccess, c5::outputSuccess]
+    x: 1600
+    y: 200
+    outputSuccess: [c11]
+  c11:
+    type: any
+    x: 2000
+    y: 100
+    outputSuccess: [c3]
+  c12:
+    type: condition
+    card: homey:manager:logic:equal_boolean
+    droptoken: { variable: vacationMode }
+    x: 380
+    y: 80
+    outputFalse: [c1, c4, c5]
+  c13:
+    type: delay
+    args: { delay: { multiplier: 60, number: "30" } }
+    x: 1200
+    y: 0
+    outputSuccess: [c2]
+  c14:
+    type: note
+    color: green
+    value: >-
+      Morning Routine: at sunrise, or when started by another Flow, unless vacationMode is on. The
+      lounge lamp comes up slowly, the kitchen spots and the kettle switch on, and the task is
+      marked done on the dashboard. A failed step is sent to the dashboard as an event.
+    x: -260
+    y: 400
+  c15:
+    type: start
+    x: 0
+    y: 0
+    outputSuccess: [c12]
+  c16:
+    type: trigger
+    card: homey:manager:cron:sunrise
+    args: { offset: 15 }
+    x: 0
+    y: 160
+    outputSuccess: [c12]

@@ -1,0 +1,53 @@
+# Release: publish to npmjs when a tag `v*` is pushed (see CONTRIBUTING.md, "Releasing"). The tag
+# must be `v` + package.json's version, or nothing is published.
+#
+# Publishing uses npm's trusted publishing (OIDC): no npm token is stored anywhere. npmjs must have
+# this repository, this workflow file and the environment `npm` as the package's trusted
+# publisher, and the repository must have an environment named `npm`.
+name: release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+
+      - name: tag matches package.json
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          version="$(node -p 'require("./package.json").version')"
+          if [ "$TAG" != "v$version" ]; then
+            echo "::error::tag $TAG does not match package.json's version $version (expected v$version)"
+            exit 1
+          fi
+          echo "publishing homeyform $version"
+
+      # Trusted publishing needs npm 11.5.1 or newer.
+      - name: npm that can publish with OIDC
+        run: npm install --global npm@11.19.1
+
+      - run: npm ci
+      - run: npm run check
+
+      # prepack builds dist/ afresh into the tarball.
+      - name: publish
+        run: npm publish --provenance --access public

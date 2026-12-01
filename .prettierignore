@@ -1,0 +1,7 @@
+dist/
+node_modules/
+package-lock.json
+# Fixtures are compared byte for byte (or are the Homey's own JSON): never reformat them.
+test/fixtures/
+# Markdown is laid out by hand: its YAML examples show the files' exact format.
+*.md

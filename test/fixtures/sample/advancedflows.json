@@ -1,0 +1,382 @@
+{
+  "e30aae2a-b72e-45e7-ac4c-812eee2c233d": {
+    "id": "e30aae2a-b72e-45e7-ac4c-812eee2c233d",
+    "name": "Morning Routine",
+    "folder": null,
+    "triggerable": true,
+    "enabled": true,
+    "broken": false,
+    "cards": {
+      "8d0ce996-b8aa-4d49-bc9d-be8e005889b1": {
+        "type": "start",
+        "x": 0,
+        "y": 0,
+        "outputSuccess": [
+          "1ca7bed5-c3fd-458a-9692-8389180e1149"
+        ]
+      },
+      "ef237594-34a3-4e5c-82fe-8b4649e6d07c": {
+        "type": "trigger",
+        "id": "homey:manager:cron:sunrise",
+        "x": 0,
+        "y": 160,
+        "args": {
+          "offset": 15
+        },
+        "outputSuccess": [
+          "1ca7bed5-c3fd-458a-9692-8389180e1149"
+        ]
+      },
+      "1ca7bed5-c3fd-458a-9692-8389180e1149": {
+        "type": "condition",
+        "id": "homey:manager:logic:equal_boolean",
+        "x": 380,
+        "y": 80,
+        "droptoken": "homey:manager:logic|66859f33-5e18-4619-984f-7135ae8a14a9",
+        "outputTrue": [],
+        "outputFalse": [
+          "54e507f4-c8e5-4a79-97ce-63ed9fa23f27",
+          "950ab968-634c-4536-bf5e-7da168679469",
+          "f09b5fce-d43c-4fa9-8d42-890010302348"
+        ]
+      },
+      "54e507f4-c8e5-4a79-97ce-63ed9fa23f27": {
+        "type": "action",
+        "id": "homey:device:9e718919-4387-47c4-83b4-46e74523c5ae:dim",
+        "x": 800,
+        "y": 0,
+        "args": {
+          "dim": 0.3
+        },
+        "outputSuccess": [
+          "724a431d-5757-495e-a530-cb24248b5b5f"
+        ],
+        "outputError": [
+          "193d1307-bc10-4273-8ffd-5f4b97e9a9ec",
+          "ceff1d21-f474-4fb8-a1b7-fec24612daf8"
+        ]
+      },
+      "950ab968-634c-4536-bf5e-7da168679469": {
+        "type": "action",
+        "id": "homey:device:fcffa5f9-2560-4afe-86f0-11368d95fffe:on",
+        "x": 800,
+        "y": 140,
+        "args": {},
+        "outputSuccess": [
+          "5659d0a8-b9bf-4c1d-b46b-7e2f1dd8afec"
+        ],
+        "outputError": [
+          "e5b6ca76-914a-4699-af21-34fc8cc86a42",
+          "ceff1d21-f474-4fb8-a1b7-fec24612daf8"
+        ]
+      },
+      "f09b5fce-d43c-4fa9-8d42-890010302348": {
+        "type": "action",
+        "id": "homey:device:dd93ed53-ce22-4512-b53e-38cbb8c21b99:on",
+        "x": 1013,
+        "y": 247,
+        "args": {},
+        "outputSuccess": [
+          "5659d0a8-b9bf-4c1d-b46b-7e2f1dd8afec"
+        ],
+        "outputError": [
+          "9c34c71f-933d-4269-8eea-d562d080be79",
+          "ceff1d21-f474-4fb8-a1b7-fec24612daf8"
+        ]
+      },
+      "724a431d-5757-495e-a530-cb24248b5b5f": {
+        "type": "delay",
+        "x": 1200,
+        "y": 0,
+        "args": {
+          "delay": {
+            "number": "30",
+            "multiplier": 60
+          }
+        },
+        "outputSuccess": [
+          "2daabcd5-3694-49f4-b0e4-5d8c2d2b29f6"
+        ]
+      },
+      "2daabcd5-3694-49f4-b0e4-5d8c2d2b29f6": {
+        "type": "action",
+        "id": "homey:device:9e718919-4387-47c4-83b4-46e74523c5ae:dim",
+        "x": 1600,
+        "y": 0,
+        "args": {
+          "dim": "[[homey:manager:logic|f104ed80-66e6-417b-97ea-d1eceaf87ef1]]"
+        },
+        "outputSuccess": [
+          "7c68d84b-6313-4fd4-9958-c08f931ded0a"
+        ]
+      },
+      "5659d0a8-b9bf-4c1d-b46b-7e2f1dd8afec": {
+        "type": "all",
+        "x": 1600,
+        "y": 200,
+        "input": [
+          "950ab968-634c-4536-bf5e-7da168679469::outputSuccess",
+          "f09b5fce-d43c-4fa9-8d42-890010302348::outputSuccess"
+        ],
+        "outputSuccess": [
+          "7c68d84b-6313-4fd4-9958-c08f931ded0a"
+        ]
+      },
+      "7c68d84b-6313-4fd4-9958-c08f931ded0a": {
+        "type": "any",
+        "x": 2000,
+        "y": 100,
+        "outputSuccess": [
+          "40457991-269c-4106-a2fb-eaef6bdb77f9"
+        ]
+      },
+      "193d1307-bc10-4273-8ffd-5f4b97e9a9ec": {
+        "type": "action",
+        "id": "homey:manager:flow:programmatic_trigger_string_tag",
+        "x": 1200,
+        "y": 400,
+        "args": {
+          "flow": {
+            "id": "ccaa4f4e-1114-4a4e-b797-537c6c3e11fc",
+            "name": "Send Webhook",
+            "type": "advanced"
+          },
+          "string": "{ \"task\": \"morning\", \"error\": \"[[card::54e507f4-c8e5-4a79-97ce-63ed9fa23f27::error]]\", \"step\": \"lounge lamp\" }"
+        }
+      },
+      "e5b6ca76-914a-4699-af21-34fc8cc86a42": {
+        "type": "action",
+        "id": "homey:manager:flow:programmatic_trigger_string_tag",
+        "x": 1200,
+        "y": 480,
+        "args": {
+          "flow": {
+            "id": "ccaa4f4e-1114-4a4e-b797-537c6c3e11fc",
+            "name": "Send Webhook",
+            "type": "advanced"
+          },
+          "string": "{ \"task\": \"morning\", \"error\": \"[[card::950ab968-634c-4536-bf5e-7da168679469::error]]\", \"step\": \"kitchen spots\" }"
+        }
+      },
+      "9c34c71f-933d-4269-8eea-d562d080be79": {
+        "type": "action",
+        "id": "homey:manager:flow:programmatic_trigger_string_tag",
+        "x": 1200,
+        "y": 560,
+        "args": {
+          "flow": {
+            "id": "ccaa4f4e-1114-4a4e-b797-537c6c3e11fc",
+            "name": "Send Webhook",
+            "type": "advanced"
+          },
+          "string": "{ \"task\": \"morning\", \"error\": \"[[card::f09b5fce-d43c-4fa9-8d42-890010302348::error]]\", \"step\": \"kettle\" }"
+        }
+      },
+      "ceff1d21-f474-4fb8-a1b7-fec24612daf8": {
+        "type": "action",
+        "id": "homey:manager:notifications:create_notification",
+        "x": 1600,
+        "y": 480,
+        "args": {
+          "text": "Morning Routine: a step failed (sent to the dashboard)"
+        }
+      },
+      "40457991-269c-4106-a2fb-eaef6bdb77f9": {
+        "type": "action",
+        "id": "homey:manager:flow:programmatic_trigger_string_tag",
+        "x": 2400,
+        "y": 100,
+        "args": {
+          "flow": {
+            "id": "b9d98559-4fa6-4ea0-b8e2-72b2bc3a0f6f",
+            "name": "Mark Done",
+            "type": "advanced"
+          },
+          "string": "morning"
+        }
+      },
+      "a7f017bf-0dd9-471c-b027-43548dcc60ca": {
+        "type": "note",
+        "x": -250,
+        "y": 400,
+        "color": "green",
+        "value": "Morning Routine: at sunrise, or when started by another Flow, unless vacationMode is on. The lounge lamp comes up slowly, the kitchen spots and the kettle switch on, and the task is marked done on the dashboard. A failed step is sent to the dashboard as an event."
+      }
+    }
+  },
+  "ccaa4f4e-1114-4a4e-b797-537c6c3e11fc": {
+    "id": "ccaa4f4e-1114-4a4e-b797-537c6c3e11fc",
+    "name": "Send Webhook",
+    "folder": null,
+    "triggerable": false,
+    "enabled": true,
+    "broken": false,
+    "cards": {
+      "4cc10872-7b3d-4bda-851f-7936635ff7b6": {
+        "type": "note",
+        "x": 0,
+        "y": 0,
+        "color": "blue",
+        "value": "Started with a text tag { \"task\": \"...\", \"error\": \"...\", \"step\": \"...\" }\nPOSTs it to the dashboard as an event.\nIf the dashboard does not answer, a notification says so."
+      },
+      "f1f99d9a-6cf6-41e0-af28-df61c953519a": {
+        "type": "trigger",
+        "id": "homey:manager:flow:programmatic_trigger_string_tag",
+        "x": 0,
+        "y": 140,
+        "outputSuccess": [
+          "23d53b2e-981a-411c-88fa-f87dc041773b"
+        ]
+      },
+      "23d53b2e-981a-411c-88fa-f87dc041773b": {
+        "type": "action",
+        "id": "homey:manager:logic:http_advanced",
+        "x": 400,
+        "y": 140,
+        "args": {
+          "method": "post",
+          "url": "[[homey:manager:logic|2dda2d32-af27-47e3-a14c-9e720bf262c6]]/events",
+          "headers": "[[homey:manager:logic|56c8ce2b-aea6-42b3-9deb-2d7ba3d9508c]]\nContent-Type: application/json",
+          "body": "[[trigger::f1f99d9a-6cf6-41e0-af28-df61c953519a::tag]]"
+        },
+        "outputError": [
+          "97532c32-f5b7-4c19-bd19-2715639817a0"
+        ]
+      },
+      "97532c32-f5b7-4c19-bd19-2715639817a0": {
+        "type": "action",
+        "id": "homey:manager:notifications:create_notification",
+        "x": 800,
+        "y": 220,
+        "args": {
+          "text": "Send Webhook: the dashboard did not answer ([[card::23d53b2e-981a-411c-88fa-f87dc041773b::error]])"
+        }
+      }
+    }
+  },
+  "b9d98559-4fa6-4ea0-b8e2-72b2bc3a0f6f": {
+    "id": "b9d98559-4fa6-4ea0-b8e2-72b2bc3a0f6f",
+    "name": "Mark Done",
+    "folder": null,
+    "triggerable": false,
+    "enabled": true,
+    "broken": false,
+    "cards": {
+      "fb3c2401-9ed4-44ee-bb50-351ec0ba2a74": {
+        "type": "note",
+        "x": 0,
+        "y": 0,
+        "color": "blue",
+        "value": "Started with a task name as a text tag (e.g. morning).\nDELETE /tasks/<name> marks it done on the dashboard; 204 even when it was not open."
+      },
+      "8f177206-19ea-4861-8d5b-feddecbe5c4f": {
+        "type": "trigger",
+        "id": "homey:manager:flow:programmatic_trigger_string_tag",
+        "x": 0,
+        "y": 140,
+        "outputSuccess": [
+          "3e6a3efe-3be4-4a78-aab2-08190aa1cb16"
+        ]
+      },
+      "3e6a3efe-3be4-4a78-aab2-08190aa1cb16": {
+        "type": "action",
+        "id": "homey:manager:logic:http_advanced",
+        "x": 400,
+        "y": 140,
+        "args": {
+          "method": "delete",
+          "url": "[[homey:manager:logic|2dda2d32-af27-47e3-a14c-9e720bf262c6]]/tasks/[[trigger::8f177206-19ea-4861-8d5b-feddecbe5c4f::tag]]",
+          "headers": "[[homey:manager:logic|56c8ce2b-aea6-42b3-9deb-2d7ba3d9508c]]"
+        }
+      }
+    }
+  },
+  "2965f8f5-0c5e-4b47-bb73-7667e5068469": {
+    "id": "2965f8f5-0c5e-4b47-bb73-7667e5068469",
+    "name": "Night Mode",
+    "folder": null,
+    "triggerable": true,
+    "enabled": false,
+    "broken": false,
+    "cards": {
+      "2d595945-1110-4f3a-a204-e1a362dc2713": {
+        "type": "start",
+        "x": 0,
+        "y": 0,
+        "outputSuccess": [
+          "f09ddc83-b559-4891-ad2e-2da980552eff",
+          "01548bef-6eaf-4850-802c-bab8f66eb38f"
+        ]
+      },
+      "71d4de4b-7d1a-43e0-9455-fba9bf260933": {
+        "type": "trigger",
+        "id": "homey:device:e05e1b01-db33-4a6f-ae36-7883b564a2d4:button",
+        "x": 0,
+        "y": 160,
+        "outputSuccess": [
+          "f09ddc83-b559-4891-ad2e-2da980552eff"
+        ]
+      },
+      "f09ddc83-b559-4891-ad2e-2da980552eff": {
+        "type": "action",
+        "id": "homey:device:9e718919-4387-47c4-83b4-46e74523c5ae:off",
+        "x": 400,
+        "y": 0,
+        "args": {}
+      },
+      "01548bef-6eaf-4850-802c-bab8f66eb38f": {
+        "type": "action",
+        "id": "homey:device:850970c7-8b10-4df0-8b16-b46b03d550b2:off",
+        "x": 400,
+        "y": 140
+      }
+    }
+  },
+  "4e2b9c71-58d3-4f0a-b6e1-93a7c2d0f845": {
+    "id": "4e2b9c71-58d3-4f0a-b6e1-93a7c2d0f845",
+    "name": "Lounge Motion Light",
+    "folder": null,
+    "triggerable": false,
+    "enabled": true,
+    "broken": false,
+    "cards": {
+      "a51c0e3d-2f6b-4c89-9d14-7e3b8f0a6c21": {
+        "type": "trigger",
+        "id": "homey:device:b432a05f-cb6f-414e-adf7-1db2b28ec069:alarm_motion_true",
+        "ownerUri": "homey:device:b432a05f-cb6f-414e-adf7-1db2b28ec069",
+        "x": 0,
+        "y": 0,
+        "args": {},
+        "outputSuccess": [
+          "b62d1f4e-3a7c-4d9a-8e25-8f4c9a1b7d32"
+        ]
+      },
+      "b62d1f4e-3a7c-4d9a-8e25-8f4c9a1b7d32": {
+        "type": "condition",
+        "id": "homey:app:com.athom.homeyscript:run",
+        "ownerUri": "homey:app:com.athom.homeyscript",
+        "x": 400,
+        "y": 0,
+        "args": {
+          "script": {
+            "id": "7c1f3a52-0b8e-4d47-9a61-2f0c5e8d4b13",
+            "name": "Is Dark Outside",
+            "description": "Run Is Dark Outside"
+          }
+        },
+        "outputTrue": [
+          "c73e2a5f-4b8d-4eab-9f36-9a5dab2c8e43"
+        ],
+        "outputFalse": []
+      },
+      "c73e2a5f-4b8d-4eab-9f36-9a5dab2c8e43": {
+        "type": "action",
+        "id": "homey:device:9e718919-4387-47c4-83b4-46e74523c5ae:on",
+        "ownerUri": "homey:device:9e718919-4387-47c4-83b4-46e74523c5ae",
+        "x": 800,
+        "y": 0,
+        "args": {}
+      }
+    }
+  }
+}

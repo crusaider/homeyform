@@ -1,0 +1,59 @@
+# CI: the gate (type check, lint, format check, tests) on every supported OS and Node version, and
+# a smoke test of the package as npm would install it.
+name: ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: check (${{ matrix.os }}, Node ${{ matrix.node }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        node: [22, 24]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm ci
+      - run: npm run check
+
+  smoke:
+    name: smoke (installed tarball)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+      - run: npm ci
+      # prepack builds dist/ into the tarball.
+      - run: npm pack
+      - name: install the tarball globally
+        run: npm install --global ./homeyform-*.tgz
+      # The CLI has no --help: an unknown command prints the usage and exits 64.
+      - name: homeyform runs
+        shell: bash
+        run: |
+          set +e
+          output="$(cd "$RUNNER_TEMP" && homeyform --help 2>&1)"
+          status=$?
+          set -e
+          echo "$output"
+          if [ "$status" -ne 64 ]; then
+            echo "::error::expected exit code 64 (usage), got $status"
+            exit 1
+          fi
+          grep -q '^usage: homeyform export' <<<"$output"
