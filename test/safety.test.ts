@@ -395,14 +395,19 @@ test('flows.lock.yml missing beside Advanced Flow files: plan and export warn (e
   assert.doesNotMatch(h3.text(), /flows\.lock\.yml is missing/, 'export wrote it');
 });
 
-test('a folder or script file named as 0.2.0 wrote it (with : or ?) is a plan error: export first', async () => {
-  const dir = await repoDir();
-  await mkdir(join(dir, 'flows/A:B'), { recursive: true });
-  await rename(join(dir, MARK_DONE), join(dir, 'flows/A:B/Mark Done.advancedflow.yml'));
-  await mkdir(join(dir, 'scripts'), { recursive: true });
-  await writeFile(join(dir, 'scripts/What?.js'), 'log(1);\n');
-  const h = harness();
-  assert.equal(await plan(h, dir), 1);
-  assert.match(h.text(), /flows\/A:B\/: a name export no longer writes .* run export first/);
-  assert.match(h.text(), /scripts\/What\?\.js: a name export no longer writes/);
-});
+// Windows cannot hold such a name at all, so the case it guards against cannot arise there.
+test(
+  'a folder or script file named as 0.2.0 wrote it (with : or ?) is a plan error: export first',
+  { skip: process.platform === 'win32' },
+  async () => {
+    const dir = await repoDir();
+    await mkdir(join(dir, 'flows/A:B'), { recursive: true });
+    await rename(join(dir, MARK_DONE), join(dir, 'flows/A:B/Mark Done.advancedflow.yml'));
+    await mkdir(join(dir, 'scripts'), { recursive: true });
+    await writeFile(join(dir, 'scripts/What?.js'), 'log(1);\n');
+    const h = harness();
+    assert.equal(await plan(h, dir), 1);
+    assert.match(h.text(), /flows\/A:B\/: a name export no longer writes .* run export first/);
+    assert.match(h.text(), /scripts\/What\?\.js: a name export no longer writes/);
+  },
+);

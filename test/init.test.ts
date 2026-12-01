@@ -503,7 +503,7 @@ test('init continues in a directory an earlier init left: homey.yml and .env kep
   await mkdir(join(dir, '.git'));
   const r = await run(fakeHomey(baseLists()), { dir, address: '192.0.2.10', token: KEY });
   assert.equal(r.code, 0, r.err);
-  assert.match(r.out, new RegExp(`^continuing in ${dir} \\(homey\\.yml kept\\)$`, 'm'));
+  assert.ok(r.out.split('\n').includes(`continuing in ${dir} (homey.yml kept)`), r.out);
   assert.match(r.out, /^kept {4}homey\.yml$/m);
   assert.match(r.out, /^wrote {3}\.gitignore$/m);
   assert.equal(await readFile(join(dir, 'homey.yml'), 'utf8'), mine);
