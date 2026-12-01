@@ -68,7 +68,7 @@ A release is a tag; the `release` workflow (`.github/workflows/release.yml`) pub
    which updates `package-lock.json` too) and move `CHANGELOG.md`'s "Unreleased" entries under a
    heading `X.Y.Z - <date>`.
 2. Merge it to `main`; CI must be green.
-3. Tag the merge on `main` and push the tag:
+3. Tag the merge on `main` and push the tag (only maintainers may create `v*` tags):
 
    ```sh
    git switch main && git pull
@@ -76,8 +76,11 @@ A release is a tag; the `release` workflow (`.github/workflows/release.yml`) pub
    git push origin vX.Y.Z
    ```
 
+4. Approve the `release` run for the environment `npm` on GitHub.
+5. Approve the staged version on npmjs (the package's page, with 2FA): only then is it published.
+
 The workflow checks that the tag is `v` + `package.json`'s version (and fails otherwise), runs
-`npm ci && npm run check`, and runs `npm publish --provenance --access public`; `prepack` builds
+`npm ci && npm run check`, and runs `npm stage publish . --provenance --access public`; `prepack` builds
 `dist/` afresh, so the tarball never holds a stale build. To see what a tarball will hold:
 `npm pack --dry-run`. A version that is already published cannot be published again; a failed or
 wrong release is fixed with a new version.
@@ -88,9 +91,9 @@ Publishing uses npm's [trusted publishing](https://docs.npmjs.com/trusted-publis
 workflow proves its identity to npmjs with GitHub's OIDC token, and no npm token is stored.
 
 - **On npmjs**, in the `homeyform` package's settings, a trusted publisher of type GitHub Actions:
-  owner `crusaider`, repository `homeyform`, workflow file `release.yml`, environment `npm`.
-  Whether a package that does not exist on npmjs yet can be given a trusted publisher before its
-  first version, or needs one manual first publish, check npm's documentation at the time.
-- **On GitHub**, in the repository's settings, an environment named `npm`. Restrict it to tags
-  `v*` (deployment branches and tags) so that only a release tag can publish.
+  owner `crusaider`, repository `homeyform`, workflow file `release.yml`, environment `npm`,
+  allowed actions: `npm stage publish` only (direct `npm publish` stays off).
+- **On GitHub**, in the repository's settings, an environment named `npm` with the maintainer as
+  required reviewer and administrators not allowed to bypass it, restricted to tags `v*`
+  (deployment branches and tags) so that only a release tag can publish.
 - Nothing else: no `NPM_TOKEN` secret. The job has `id-token: write` only for itself.

@@ -1,6 +1,6 @@
 {
   "name": "homeyform",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Keep a Homey's logic as files: Flows, Advanced Flows, Logic variables, zones, virtual devices, device groups, alarms and HomeyScript scripts. Export, plan, apply.",
   "keywords": [
     "homey",
